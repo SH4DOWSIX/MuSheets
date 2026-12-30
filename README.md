@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://sh4dowsix.github.io/MuSheets/"><img src="docs/images/banner.png" alt="MuSheets: your sheet music, ready when the lights go down. Free for Windows and Android."></a>
+  <a href="https://musheets.com/"><img src="docs/images/banner.png" alt="MuSheets: your sheet music, ready when the lights go down. Free for Windows and Android."></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sh4dowsix.github.io/MuSheets/">Website and tour</a> · <a href="https://sh4dowsix.github.io/MuSheets/screenshots.html">Screenshots</a> · <a href="https://sh4dowsix.github.io/MuSheets/faq.html">Questions</a>
+  <a href="https://musheets.com/">Website and tour</a> · <a href="https://musheets.com/screenshots.html">Screenshots</a> · <a href="https://musheets.com/faq.html">Questions</a>
 </p>
 
 > **No download yet.** MuSheets is still being finished. The first release will appear on this repository's [Releases](../../releases) page.
@@ -312,7 +312,7 @@ MuSheets was built with AI. The code was written by AI tools, directed and teste
 
 ## Privacy
 
-Your library stays on your device unless you choose to sync, link or share it. MuSheets has no servers, no accounts and no tracking of its own. A few optional Android features use Google's software, which sends Google usage statistics. The [privacy policy](https://sh4dowsix.github.io/MuSheets/privacy.html) says exactly which.
+Your library stays on your device unless you choose to sync, link or share it. MuSheets has no servers, no accounts and no tracking of its own. A few optional Android features use Google's software, which sends Google usage statistics. The [privacy policy](https://musheets.com/privacy.html) says exactly which.
 
 ## Report a bug
 
