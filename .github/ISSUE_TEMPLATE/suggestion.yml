@@ -1,0 +1,15 @@
+name: Suggest an idea
+description: Something you would like MuSheets to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: Describe how it would help when you practise or perform.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you manage it now?
