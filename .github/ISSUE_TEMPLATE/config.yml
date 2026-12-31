@@ -3,3 +3,6 @@ contact_links:
   - name: Questions and answers
     url: https://musheets.com/faq.html
     about: See if your question is already answered on the website.
+  - name: Anything else
+    url: https://musheets.com/contact.html
+    about: Email us about anything that is not a problem or an idea, or that you would rather not post in public.

@@ -1,60 +1,16 @@
-const all = (s, r = document) => [...r.querySelectorAll(s)];
-
-// A copy of the Dark/Light switch follows once the one at the top has scrolled away
-const first = document.querySelector('.switch');
-if (first) {
-  const copy = first.cloneNode(true);
-  copy.classList.add('float');
-  document.body.insertBefore(copy, document.getElementById('zoom'));
-  new IntersectionObserver(([x]) => copy.classList.toggle('on', !x.isIntersecting && x.boundingClientRect.top < 100), { rootMargin: '-70px 0px 0px' }).observe(first);
-}
-
-// Light or dark pictures, remembered between pages
-function setMode(mode) {
-  all('img[data-dark]').forEach(i => {
-    i.src = i.dataset[mode];
-    if (i.dataset.altDark) i.alt = mode === 'light' ? i.dataset.altLight : i.dataset.altDark;
-    const link = i.closest('a[data-zoom]');
-    if (link) link.href = i.dataset[mode];
-  });
-  all('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
-  all('[data-show]').forEach(s => { s.hidden = s.dataset.show !== mode; });
-  try { localStorage.setItem('pictures', mode); } catch {}
-}
-all('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-let saved; try { saved = localStorage.getItem('pictures'); } catch {}
-if (saved === 'light') setMode('light');
-
-// Larger pictures
-const zoom = document.getElementById('zoom');
-all('a[data-zoom]').forEach(a => a.addEventListener('click', ev => {
-  if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-  ev.preventDefault();
-  const img = zoom.querySelector('img');
-  img.src = a.href; img.alt = zoom.querySelector('p').textContent = a.querySelector('img').alt;
-  zoom.showModal();
-}));
-zoom.addEventListener('click', () => zoom.close());
-
-// Features menu closes on Escape or a click elsewhere
-const menu = document.querySelector('.menu');
-document.addEventListener('click', ev => { if (!menu.contains(ev.target)) menu.open = false; });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
-
-// Find a feature
-const find = document.getElementById('find');
-if (find) find.addEventListener('input', () => {
-  const words = find.value.toLowerCase().replace(/'/g, '’').split(/\s+/).filter(Boolean);
-  let any = false;
-  all('.flist').forEach(g => {
-    const name = g.querySelector('h2').textContent.toLowerCase();
-    let shown = 0;
-    all('.item', g).forEach(i => {
-      const text = name + ' ' + i.textContent.toLowerCase();
-      i.hidden = !words.every(w => text.includes(w));
-      if (!i.hidden) shown++;
-    });
-    g.hidden = !shown; any ||= shown > 0;
-  });
-  document.querySelector('.none').hidden = any;
-});
+const R=document.documentElement,q=new URLSearchParams(location.search),keep=(k,d)=>{let v=q.get(k);try{v??=sessionStorage['mu-'+k]}catch{}return v||d};
+const put=(k,v)=>{try{sessionStorage['mu-'+k]=v}catch{}};
+const first=document.querySelector('.switch'),top_=document.querySelector('.top');
+const big=document.createElement('dialog');big.id='big';big.setAttribute('aria-label','Large picture');big.innerHTML='<div class="v"><div class="f"></div></div><div class="bar"><button data-go="-1" aria-label="Previous picture">←</button><button data-go="1" aria-label="Next picture">→</button><button data-go="0">Close</button></div>';document.body.append(big);if(first)big.querySelector('[data-go="1"]').after(first.cloneNode(true));
+const pics=[...document.querySelectorAll('.shot:not(.cw .shot),.phone')],seen=()=>pics.filter(p=>p.offsetWidth);let now;
+function large(p){now=p;const f=big.querySelector('.f');f.className=p.classList.contains('phone')?'f ph':'f';f.replaceChildren(...[...p.querySelectorAll('img')].map(i=>{const n=new Image();n.className=i.className;n.alt=i.alt||p.querySelector('img').alt;n.src=i.getAttribute('src').replace('-1200.webp','.webp');return n}));big.querySelectorAll('[data-go="1"],[data-go="-1"]').forEach(b=>b.hidden=seen().length<2);if(!big.open){big.showModal();big.querySelector('[data-go="0"]').focus()}const v=big.querySelector('.v');v.scrollTo(0,0)}
+const step=d=>{const a=seen();large(a[(a.indexOf(now)+d+a.length)%a.length])};
+pics.forEach(p=>{p.dataset.big='';p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','Make larger: '+p.querySelector('img').alt);p.onclick=()=>large(p);p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();large(p)}}});
+big.onclick=e=>{const g=e.target.closest('[data-go]');if(g)+g.dataset.go?step(+g.dataset.go):big.close();else if(!e.target.closest('.bar'))big.close()};
+big.onclose=()=>now.focus();big.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&seen().length>1){e.preventDefault();step(d)}};
+function mode(m){R.dataset.pics=m;put('pics',m);document.querySelectorAll('[data-m]').forEach(b=>b.ariaPressed=b.dataset.m==m);
+ document.querySelectorAll('a[href*=".html"]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+(location.protocol=='file:'?`?pics=${m}`:''));dispatchEvent(new Event('pics'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mode(b.dataset.m)});mode(keep('pics','dark'));
+const mb=document.querySelector('.mb'),lk=document.getElementById('lk'),menu=o=>{lk.classList.toggle('open',o);mb.ariaExpanded=o};mb.onclick=()=>menu(!lk.classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.top nav'))menu(false)});document.addEventListener('keydown',e=>{if(e.key=='Escape'&&lk.classList.contains('open')){menu(false);mb.focus()}});
+const up=document.createElement('button');up.className='up';up.ariaLabel='Back to top';up.textContent='↑';document.body.append(up);up.onclick=()=>{scrollTo(0,0);document.querySelector('nav a').focus({preventScroll:true})};const upv=()=>{up.classList.toggle('on',scrollY>innerHeight*.8);top_.classList.toggle('on',scrollY>8)};addEventListener('scroll',upv,{passive:true});upv();

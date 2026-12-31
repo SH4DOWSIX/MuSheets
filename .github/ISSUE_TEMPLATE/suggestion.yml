@@ -6,7 +6,7 @@ body:
     id: idea
     attributes:
       label: What would you like to do?
-      description: Describe how it would help when you practise or perform.
+      description: Describe how it would help when you practice or perform.
     validations:
       required: true
   - type: textarea
