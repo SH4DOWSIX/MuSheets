@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://musheets.com/"><img src="docs/images/banner.png" alt="MuSheets: your sheet music, ready when the lights go down. Free for Windows and Android."></a>
+  <a href="https://musheets.com/"><img src="docs/images/musheets-banner.png" alt="MuSheets: your sheet music, ready when the lights go down. Free for Windows and Android."></a>
 </p>
 
 <p align="center">
@@ -19,8 +19,8 @@
   <a href="https://musheets.com/library.html"><img src="docs/images/library.png" width="400" alt="Library. Import PDFs, photos and chord charts, and find any piece by title, composer, tag or setlist."></a>
   <a href="https://musheets.com/reading.html"><img src="docs/images/reading-options.png" width="400" alt="Reading. One page, two pages or a scroll, on light or dark paper. Each score keeps its own layout."></a>
   <a href="https://musheets.com/marking-up.html"><img src="docs/images/marking-up.png" width="400" alt="Marking up. Pens, highlighters, text and 865 music stamps, on layers. Your PDF is never changed."></a>
-  <a href="https://musheets.com/on-stage.html"><img src="docs/images/setlist.png" width="400" alt="On stage. Setlists that play straight through, and page turns by pedal, key, tap or MIDI."></a>
-  <a href="https://musheets.com/practice.html"><img src="docs/images/metronome.png" width="400" alt="Practice. A metronome, a tuner, recordings you can slow down, and a practice log."></a>
+  <a href="https://musheets.com/on-stage.html"><img src="docs/images/on-stage.png" width="400" alt="On stage. Setlists that play straight through, and page turns by pedal, key, tap or MIDI."></a>
+  <a href="https://musheets.com/practice.html"><img src="docs/images/practice.png" width="400" alt="Practice. A metronome, a tuner, recordings you can slow down, and a practice log."></a>
   <a href="https://musheets.com/practice.html#chord-charts"><img src="docs/images/chord-chart.png" width="400" alt="Chord charts. ChordPro and plain text, with transposing, capo and chord diagrams."></a>
 </p>
 
