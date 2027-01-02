@@ -41,7 +41,7 @@ These are built, but have had little or no testing on real equipment:
 - **Windows:** Windows 10 or 11, 64-bit
 - **Android:** Android 7.0 or later, phone or tablet
 
-There are no other versions. This repository's [Releases](../../releases) page will be the only official place to download MuSheets. If you find it anywhere else, it did not come from us.
+There are no other versions. This repository's [Releases](../../releases) page will be the only official place to download MuSheets. If you find it anywhere else, it did not come from me.
 
 ## Report a bug or suggest something
 
