@@ -11,7 +11,7 @@
   <a href="https://musheets.com/"><b>musheets.com</b></a> · <a href="https://musheets.com/features.html">Everything it does</a> · <a href="https://musheets.com/faq.html">Questions</a> · <a href="https://musheets.com/contact.html">Contact</a> · <a href="https://musheets.com/privacy.html">Privacy</a>
 </p>
 
-> **No download yet.** MuSheets is still being finished. The first release will appear on this repository's [Releases](../../releases) page. It will be free, with no ads and no account.
+> **[Download MuSheets 0.2.0 Beta](../../releases/latest)** for Windows and Android. It is free, with no ads and no account. This is a beta, so expect some bugs, and keep a backup of your library.
 
 ## What it does
 
@@ -41,13 +41,13 @@ These are built, but have had little or no testing on real equipment:
 - **Windows:** Windows 10 or 11, 64-bit
 - **Android:** Android 7.0 or later, phone or tablet
 
-There are no other versions. This repository's [Releases](../../releases) page will be the only official place to download MuSheets. If you find it anywhere else, it did not come from me.
+There are no other versions. This repository's [Releases](../../releases) page is the only official place to download MuSheets. If you find it anywhere else, it did not come from me.
 
 ## Report a bug or suggest something
 
 Open an [issue](../../issues) and say what you did, what you expected and what happened. Add your device, and the version from **Settings › Help and About › About** (**Copy Support Info** collects this for you).
 
-Issues are public. The copied support info includes your data folder, which can show your Windows user name, so remove that line first if you prefer. Please don't attach music that is still in copyright, or a backup of your library.
+Issues are public. The copied support info leaves out your folders and your user name. Please don't attach music that is still in copyright, or a backup of your library.
 
 For anything else, email [support@musheets.com](mailto:support@musheets.com).
 
@@ -56,4 +56,4 @@ For anything else, email [support@musheets.com](mailto:support@musheets.com).
 - **Privacy.** Your library stays on your device unless you choose to sync, link or share it. The [privacy policy](https://musheets.com/privacy.html) explains each case.
 - **Made with AI.** The code was written by AI tools, directed and tested by one person. The code is not public; this repository holds the website and the releases.
 - **Music in the pictures.** It is in the public domain. Most of it was typeset by volunteers of the [Mutopia Project](https://www.mutopiaproject.org/). Thank you to everyone who typesets there.
-- **Licence.** All rights reserved for now. A licence that lets everyone use MuSheets for free will come with the first release. The fonts and open-source software inside the app keep their own licences, listed in the app under **Settings › Help and About › About › Licences**.
+- **Licence.** MuSheets is free to use, for lessons, concerts and paid work too. Please don't sell it, change it or upload it anywhere else; share a link to [musheets.com](https://musheets.com/) instead. The full licence is in the app under **Settings › Help and About › About › MuSheets Licence**. The fonts and open-source software inside the app keep their own licences, listed under **Licences** there.
